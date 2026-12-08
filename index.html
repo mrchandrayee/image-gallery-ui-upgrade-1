@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic image gallery and premium masonry photography gallery with favorites and lightbox.">
+<title>Image Gallery UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>IMAGE GALLERY<br>UI UPGRADE</h1>
+    <p>HTML | CSS</p>
+  </header>
+
+  <section class="basic-section">
+    <h2>Basic Gallery UI</h2>
+    <div class="basic-gallery" aria-label="Basic image gallery">
+      <button class="basic-image" type="button" data-image="mountain-lake" aria-label="View mountain lake"><img src="images/mountain-lake.jpg" alt="Blue mountain lake"></button>
+      <button class="basic-image" type="button" data-image="forest-road" aria-label="View forest road"><img src="images/forest-road.jpg" alt="Road through a forest"></button>
+      <button class="basic-image" type="button" data-image="green-hills" aria-label="View green hills"><img src="images/green-hills.jpg" alt="Rolling green hills"></button>
+      <button class="basic-image" type="button" data-image="midnight-ocean" aria-label="View midnight ocean"><img src="images/midnight-ocean.jpg" alt="Ocean at night"></button>
+      <button class="basic-image" type="button" data-image="riverside" aria-label="View riverside"><img src="images/riverside.jpg" alt="City riverside at night"></button>
+      <button class="basic-image" type="button" data-image="snow-mountain" aria-label="View snow mountain"><img src="images/snow-mountain.jpg" alt="Snow covered mountains"></button>
+    </div>
+  </section>
+
+  <section class="premium-section" id="premium-gallery">
+    <h2>Premium Gallery UI</h2>
+    <div class="premium-gallery">
+      <div class="gallery-column">
+        <article class="gallery-item tall" data-image="mountain-lake">
+          <img src="images/mountain-lake.jpg" alt="Mountain Lake">
+          <button class="fav-btn" type="button" aria-label="Add Mountain Lake to favorites" aria-pressed="false">♡</button>
+          <div class="gallery-info"><h3>Mountain Lake</h3><span>Nature</span></div>
+        </article>
+        <article class="gallery-item short" data-image="riverside">
+          <img src="images/riverside.jpg" alt="Riverside city lights">
+          <button class="fav-btn" type="button" aria-label="Add Riverside to favorites" aria-pressed="false">♡</button>
+          <div class="gallery-info"><h3>Riverside</h3><span>Night</span></div>
+        </article>
+      </div>
+      <div class="gallery-column">
+        <article class="gallery-item short" data-image="midnight-ocean">
+          <img src="images/midnight-ocean.jpg" alt="Midnight Ocean">
+          <button class="fav-btn" type="button" aria-label="Add Midnight Ocean to favorites" aria-pressed="false">♡</button>
+          <div class="gallery-info"><h3>Midnight Ocean</h3><span>Ocean</span></div>
+        </article>
+        <article class="gallery-item tall" data-image="green-hills">
+          <img src="images/green-hills.jpg" alt="Green Hills">
+          <button class="fav-btn" type="button" aria-label="Add Green Hills to favorites" aria-pressed="false">♡</button>
+          <div class="gallery-info"><h3>Green Hills</h3><span>Nature</span></div>
+        </article>
+      </div>
+      <div class="gallery-column">
+        <article class="gallery-item tall" data-image="forest-road">
+          <img src="images/forest-road.jpg" alt="Forest Road">
+          <button class="fav-btn" type="button" aria-label="Add Forest Road to favorites" aria-pressed="false">♡</button>
+          <div class="gallery-info"><h3>Forest Road</h3><span>Forest</span></div>
+        </article>
+        <article class="gallery-item short" data-image="snow-mountain">
+          <img src="images/snow-mountain.jpg" alt="Snow Mountain">
+          <button class="fav-btn" type="button" aria-label="Add Snow Mountain to favorites" aria-pressed="false">♡</button>
+          <div class="gallery-info"><h3>Snow Mountain</h3><span>Travel</span></div>
+        </article>
+      </div>
+    </div>
+    <button class="explore-btn" id="explore-gallery" type="button">Explore Gallery <span>→</span></button>
+  </section>
+
+  <section class="code-panels" aria-label="HTML and CSS source preview">
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+      <pre><code>&lt;div class="gallery-grid"&gt;
+  &lt;article class="gallery-item"&gt;
+    &lt;img src="images/img-1.jpg" alt=""&gt;
+    &lt;button class="fav-btn"&gt;♡&lt;/button&gt;
+    &lt;div class="gallery-info"&gt;
+      &lt;h3&gt;Mountain Lake&lt;/h3&gt;
+      &lt;span&gt;Nature&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;
+&lt;button class="gallery-btn"&gt;
+  Explore Gallery →
+&lt;/button&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: .35s ease;
+}
+.gallery-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%,
+    rgba(0,0,0,.7));
+}
+.gallery-item:hover {
+  transform: translateY(-8px);
+}
+.gallery-item:hover img {
+  transform: scale(1.08) rotate(3deg);
+}</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lightbox-close" type="button" aria-label="Close image preview">×</button>
+  <button class="lightbox-prev" type="button" aria-label="Previous image">‹</button>
+  <figure><img id="lightbox-image" src="" alt=""><figcaption id="lightbox-caption"></figcaption></figure>
+  <button class="lightbox-next" type="button" aria-label="Next image">›</button>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
